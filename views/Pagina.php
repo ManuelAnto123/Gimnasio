@@ -23,24 +23,27 @@
                 <li><a href="#">Planes</a></li>
                 <li><a href="#">Clases Grupales</a></li>
                 <li><a href="#">Nosotros</a></li>
-                <li><a href="#">Sistema</a></li>
+                <li><a href="login.php">Sistema</a></li>
             </ul>
         </div>
     </header>
 
     <!-- Hero Section (Inspirado en image_85f0dc.jpg) -->
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-image">
-                <div class="circle-icon">🏋️‍♂️</div>
-            </div>
-            <div class="hero-text">
-                <h1>Entrenamiento inteligente y organizado</h1>
-                <p>Alcanza tus metas con nuestros planes personalizados. Inscríbete hoy y el equipo de GYM TOTAL confirmará tu suscripción.</p>
-                <a href="#planes" class="btn-main">Ver planes</a>
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-image">
+            <div class="circle-icon">
+                <!-- Se reemplaza el emoji por la etiqueta img -->
+                <img src="../imagenes/logo2.png" alt="Logo Gym" class="hero-logo">
             </div>
         </div>
-    </section>
+        <div class="hero-text">
+            <h1>Entrenamiento inteligente y organizado</h1>
+            <p>Alcanza tus metas con nuestros planes personalizados. Inscríbete hoy y el equipo de GYM TOTAL confirmará tu suscripción.</p>
+            <a href="#planes" class="btn-main">Ver planes</a>
+        </div>
+    </div>
+</section>
 
     <!-- Sección de Planes (Inspirado en image_85f09c.jpg) -->
     <section id="planes" class="services">

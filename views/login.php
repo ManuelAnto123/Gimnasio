@@ -5,7 +5,6 @@ require_once __DIR__ . '/../controller/AuthController.php';
 $mensaje = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // CORRECCIÓN: Usamos 'username' y 'password' porque así se llaman en el HTML abajo
     $nombre = trim($_POST['username'] ?? ''); 
     $clave = trim($_POST['password'] ?? '');
 
@@ -30,6 +29,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Login - Doña Solina</title>
     <link rel="stylesheet" href="../assetes/css/style.css">
     <link rel="icon" href="../imagenes/icono.ico">
+    <style>
+        /* Estilos específicos para el botón de volver */
+        .container-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .btn-back:hover {
+            color: #438a7d; /* Color verde esmeralda del tema */
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
    <div class="login-wrapper">
@@ -70,7 +92,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <button type="submit" class="btn-next">NEXT &rarr;</button>
                 </form>
 
-                <a href="#" class="create-account">Create account</a>
+                <div class="container-buttons">
+                    <a href="#" class="create-account">Create account</a>
+                    <!-- Botón para regresar a Pagina.php -->
+                    <a href="Pagina.php" class="btn-back">← Volver a la página principal</a>
+                </div>
             </div>
         </div>
     </div>
