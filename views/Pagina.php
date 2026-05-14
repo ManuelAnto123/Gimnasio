@@ -20,7 +20,7 @@
         </nav>
         <div class="sub-nav">
             <ul>
-                <li><a href="#">Planes</a></li>
+                <li><a href="#planes">Planes</a></li>
                 <li><a href="#">Clases Grupales</a></li>
                 <li><a href="#">Nosotros</a></li>
                 <li><a href="login.php">Sistema</a></li>
@@ -64,7 +64,7 @@
                     <h3><?php echo htmlspecialchars($p['nombre_plan'] ?? 'Plan'); ?></h3>
                     <p><?php echo htmlspecialchars($p['descripcion'] ?? ''); ?></p>
                     <div class="price">S/ <?php echo number_format((float)($p['precio'] ?? 0), 2); ?></div>
-                    <button class="btn-card">Inscribirse</button>
+                    <a class="btn-card" href="inscripcion_start.php?id_plan=<?php echo urlencode((string)($p['id_plan'] ?? '')); ?>">Incribirme</a>
                 </div>
             <?php endforeach; ?>
         </div>
