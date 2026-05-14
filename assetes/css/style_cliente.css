@@ -1,0 +1,369 @@
+/* ======= Paleta de colores Doña Solina ======= */
+:root {
+    --color-fondo: #f4f1f7;
+    --color-primario: #6c5ce7;
+    --color-secundario: #4834d4;
+    --color-texto: #2d3436;
+    --color-acento: #ff7675;
+    --blanco: #ffffff;
+    /* Variables adicionales para compatibilidad */
+    --btnPrimary: #6c5ce7;
+    --btnSecondary: #dfe6e9;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ======= HEADER ======= */
+header {
+    width: 100%;
+}
+
+.lineaSuperior {
+    background-color: var(--color-primario);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 40px;
+    color: var(--blanco);
+}
+
+.lineaSupIzquierda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lineaSupIzquierda img {
+    width: 40px;
+    height: 40px;
+    background: var(--blanco);
+    border-radius: 50%;
+    padding: 3px;
+}
+
+.lineaSupIzquierda h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.lineaSupDerecha {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.lineaSupDerecha a {
+    text-decoration: none;
+    color: #ffeaa7;
+    font-weight: bold;
+}
+
+/* ======= NAVBAR ======= */
+.lineaInferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-secundario);
+    padding: 0 40px;
+    height: 40px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--blanco);
+    font-size: 14px;
+    padding: 0 15px;
+    line-height: 40px;
+    display: block;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-acento);
+}
+
+/* ======= BUSCADOR ======= */
+.buscar .cajaBuscar {
+    display: flex;
+    align-items: center;
+    background: var(--blanco);
+    border-radius: 15px;
+    padding: 0 10px;
+    height: 28px;
+    width: 250px;
+}
+
+.cajaBuscar input {
+    border: none;
+    outline: none;
+    padding: 0 8px;
+    font-size: 12px;
+    width: 100%;
+}
+
+.cajaBuscar button {
+    background: var(--color-primario);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.cajaBuscar img {
+    width: 14px;
+    height: 14px;
+}
+
+/* ======= ESTRUCTURA MAIN ======= */
+main {
+    display: flex;
+    flex: 1;
+}
+
+.menu_vertical {
+    width: 200px;
+    background-color: var(--blanco);
+    border-right: 1px solid #dfe6e9;
+}
+
+.menu_vertical ul {
+    padding-top: 10px;
+    list-style: none;
+}
+
+.menu_vertical ul li a {
+    text-decoration: none;
+    color: var(--color-texto);
+    display: block;
+    padding: 12px 20px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu_vertical ul li a:hover {
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    padding-left: 25px;
+}
+
+/* Contenedor de contenido flexible */
+.contenido {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alineado arriba para tablas largas */
+    padding: 30px;
+    background-color: var(--color-fondo);
+}
+
+/* =========================================
+   ADAPTACIÓN PANEL CLIENTES (ESTILO SOLINA)
+========================================= */
+.panel-clientes {
+    width: 100%;
+    max-width: 1100px;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.encabezado-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.encabezado-panel h1 {
+    color: var(--color-primario);
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.encabezado-panel p {
+    color: var(--color-texto);
+    font-size: 14px;
+}
+
+.usuario-activo {
+    background-color: var(--color-secundario);
+    padding: 8px 15px;
+    border-radius: 10px;
+    color: var(--blanco); /* Cambiado a blanco para mejor contraste */
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* FORMULARIO */
+.grid-formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo-input label {
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-primario); /* Usando primario para coherencia */
+}
+
+.grupo-input input {
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0 10px;
+    outline: none;
+    font-family: inherit;
+}
+
+.grupo-input input:focus {
+    border: 2px solid var(--color-primario);
+}
+
+/* BOTONES */
+.botones-cliente {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-principal {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn-principal:hover {
+    background-color: var(--color-secundario);
+}
+
+.btn-secundario {
+    background-color: #999;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+/* TABLA */
+.separador {
+    height: 2px;
+    background-color: var(--color-fondo);
+    margin: 30px 0;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+table thead tr {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+table th, table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 13px;
+}
+
+table tbody tr:hover {
+    background-color: #f8f7ff;
+}
+
+.acciones-tabla {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-editar {
+    background-color: #145fe0;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.btn-eliminar {
+    background-color: #d90429;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ======= FOOTER ======= */
+footer {
+    background-color: #2d3436;
+    color: var(--blanco);
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+.redes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.redes img {
+    width: 16px;
+}
+
+footer a {
+    color: #bdc3c7;
+    text-decoration: none;
+}

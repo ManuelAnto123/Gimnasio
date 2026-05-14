@@ -32,12 +32,13 @@ AuthController::verificarSesion();
             </div>
         </section>
         <section class="lineaInferior">
-            <nav>
+           <nav>
                 <ul>
                     <li><a href="home.php">Inicio</a></li>
-                    <li><a href="pedidos.php">Pedidos</a></li>
-                    <li><a href="producto.php">Productos</a></li>
+                    <li><a href="membresias.php">Membresías</a></li>
+                    <li><a href="asistencias.php">Asistencias</a></li>
                     <li><a href="cliente.php">Clientes</a></li>
+                    <li><a href="entrenadores.php">Entrenadores</a></li>
                 </ul>
             </nav>
             <div class="buscar">
@@ -52,14 +53,15 @@ AuthController::verificarSesion();
 
     <main>
         <section class="menu_vertical">
-            <ul>
-                <li><a href="home.php">Dashboard</a></li>
-                <li><a href="pedidos.php">Gestión de Pedidos</a></li>
-                <li><a href="producto.php">Inventario Dulces</a></li>
-                <li><a href="cliente.php">Registro Clientes</a></li>
-                <li><a href="reportes.php">Reportes de Venta</a></li>
-            </ul>
-        </section>
+    <ul>
+        <li><a href="home.php">Dashboard</a></li>
+        <li><a href="cliente.php">Gestión de Clientes</a></li>
+        <li><a href="membresias.php">Planes y Membresías</a></li>
+        <li><a href="asistencias.php">Control de Asistencia</a></li>
+        <li><a href="entrenadores.php">Cuerpo Técnico</a></li>
+        <li><a href="pagos.php">Pagos y Facturación</a></li>
+    </ul>
+</section>
 
         <section class="contenido">
             <div class="cajaContenido">
