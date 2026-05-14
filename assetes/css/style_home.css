@@ -1,0 +1,223 @@
+/* Paleta de colores Doña Solina */
+:root {
+    --color-fondo: #f4f1f7;
+    --color-primario: #6c5ce7;
+    --color-secundario: #4834d4;
+    --color-texto: #2d3436;
+    --color-acento: #ff7675;
+    --blanco: #ffffff;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*======= HEADER =======*/
+header {
+    width: 100%;
+}
+
+.lineaSuperior {
+    background-color: var(--color-primario);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 40px; /* Reducido para mayor limpieza */
+    color: var(--blanco);
+}
+
+.lineaSupIzquierda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lineaSupIzquierda img {
+    width: 40px;
+    height: 40px;
+    background: var(--blanco);
+    border-radius: 50%;
+    padding: 3px;
+}
+
+.lineaSupIzquierda h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.lineaSupDerecha {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.lineaSupDerecha a {
+    text-decoration: none;
+    color: #ffeaa7;
+    font-weight: bold;
+}
+
+/*======= NAVBAR (ACHICADA) =======*/
+.lineaInferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-secundario);
+    padding: 0 40px;
+    height: 40px; /* Altura compacta */
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--blanco);
+    font-size: 14px;
+    padding: 0 15px;
+    line-height: 40px; /* Centrado vertical */
+    display: block;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-acento);
+}
+
+/*======= BUSCADOR (COMPACTO) =======*/
+.buscar .cajaBuscar {
+    display: flex;
+    align-items: center;
+    background: var(--blanco);
+    border-radius: 15px;
+    padding: 0 10px;
+    height: 28px; /* Más pequeño */
+    width: 250px;
+}
+
+.cajaBuscar input {
+    border: none;
+    outline: none;
+    padding: 0 8px;
+    font-size: 12px;
+    width: 100%;
+}
+
+.cajaBuscar button {
+    background: var(--color-primario);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.cajaBuscar img {
+    width: 14px;
+    height: 14px;
+}
+
+/*======= MAIN ESTRUCTURA =======*/
+main {
+    display: flex;
+    flex: 1;
+}
+
+.menu_vertical {
+    width: 200px;
+    background-color: var(--blanco);
+    border-right: 1px solid #dfe6e9;
+}
+
+.menu_vertical ul {
+    padding-top: 10px;
+    list-style: none;
+}
+
+.menu_vertical ul li a {
+    text-decoration: none;
+    color: var(--color-texto);
+    display: block;
+    padding: 12px 20px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu_vertical ul li a:hover {
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    padding-left: 25px;
+}
+
+.contenido {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-fondo);
+}
+
+.cajaContenido {
+    text-align: center;
+}
+
+.cajaContenido img {
+    width: 150px;
+    margin-bottom: 15px;
+}
+
+.cajaContenido h1 {
+    color: var(--color-primario);
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.cajaContenido p {
+    color: var(--color-texto);
+    font-size: 14px;
+}
+
+/*======= FOOTER =======*/
+footer {
+    background-color: #2d3436;
+    color: var(--blanco);
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.redes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.redes img {
+    width: 16px;
+}
+
+footer a {
+    color: #bdc3c7;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--blanco);
+}
