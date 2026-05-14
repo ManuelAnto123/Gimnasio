@@ -4,36 +4,53 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 require_once __DIR__ . '/../controller/AuthController.php';
 require_once __DIR__ . '/../config/Database.php';
+require_once __DIR__ . '/../controller/EntrenadoresController.php';
+require_once __DIR__ . '/../controller/PagosController.php';
+require_once __DIR__ . '/../controller/ClienteController.php';
 
-// Nota: este proyecto centraliza la conexión en config/Database.php.
-// Modelos adicionales solo si existen y se usan en esta vista.
-// require_once __DIR__ . '/../model/Membresia.php';
+
+// Nota: esta vista consulta directamente en la BD para el dashboard.
+// No se requieren controladores/modelos adicionales aquí.
 // require_once __DIR__ . '/../model/Cliente.php';
 // require_once __DIR__ . '/../model/Pagos.php';
 
 // Verificar sesión
 AuthController::verificarSesion();
 
+// Sidebar / indicadores extra
+$entrenadoresController = new EntrenadoresController();
+$entrenadores = $entrenadoresController->listar();
+$totalEntrenadores = is_array($entrenadores) ? count($entrenadores) : 0;
+
+// Pagos (total) - ya calculamos ingresos del mes en el dashboard.
+$clientesController = new ClienteController();
+$clientes = $clientesController->listar();
+$totalClientes = is_array($clientes) ? count($clientes) : 0;
+
+// Pagos (total) - ya calculamos ingresos del mes en el dashboard.
+$pagosController = new PagosController();
+$pagos = $pagosController->listar();
+$totalPagos = is_array($pagos) ? count($pagos) : 0;
+
+
+
+
 // Cargar datos reales para el dashboard
 try {
     $db = (new Database())->conectar();
-    
-    // 1. Socios Activos (clientes con membresía activa)
-    $stmt = $db->prepare("
-        SELECT COUNT(DISTINCT c.id_cliente) as total 
-        FROM clientes c
-        INNER JOIN membresias m ON c.id_cliente = m.id_cliente
-        WHERE m.estado = 'activa' AND m.fecha_fin >= CURDATE()
-    ");
+
+    // DEBUG (temporal): si tus tablas no coinciden con el SQL del dashboard, se verán errores aquí.
+    // Actívalo/desactívalo si hace falta.
+    ini_set('display_errors', '1');
+    error_reporting(E_ALL);
+
+    // 1. Socios activos (membresías que aún no han vencido)
+    $stmt = $db->prepare("SELECT COUNT(*) as total FROM membresias WHERE fecha_fin >= CURDATE()");
     $stmt->execute();
     $sociosActivos = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
-    
-    // 2. Vencimientos de hoy
-    $stmt = $db->prepare("
-        SELECT COUNT(*) as total 
-        FROM membresias 
-        WHERE estado = 'activa' AND fecha_fin = CURDATE()
-    ");
+
+    // 2. Vencimientos de hoy (membresías activas que vencen hoy)
+    $stmt = $db->prepare("SELECT COUNT(*) as total FROM membresias WHERE estado = 'activa' AND fecha_fin = CURDATE()");
     $stmt->execute();
     $vencimientosHoy = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
     
@@ -48,12 +65,8 @@ try {
     $stmt->execute();
     $ingresosMes = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
     
-    // 4. Nuevos registros (últimos 7 días)
-    $stmt = $db->prepare("
-        SELECT COUNT(*) as total 
-        FROM clientes 
-        WHERE fecha_registro >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
-    ");
+// 4. Nuevos registros (últimos 7 días)
+    $stmt = $db->prepare("SELECT COUNT(*) as total FROM clientes WHERE fecha_registro >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)");
     $stmt->execute();
     $nuevosRegistros = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
     
@@ -158,12 +171,23 @@ try {
             <div class="dashboard-container">
                 <!-- Tarjetas de Indicadores -->
                 <div class="indicadores-grid">
+
                     <div class="widget-card">
-                        <div class="widget-icon socios-icon">👥</div>
+                        <div class="widget-icon">💪</div>
                         <div class="widget-info">
-                            <div class="widget-value"><?php echo number_format($sociosActivos); ?></div>
-                            <div class="widget-label">Socios Activos</div>
-                            <div class="widget-trend positive">↑ 12% vs mes anterior</div>
+                            <div class="widget-value"><?php echo (int)$totalEntrenadores; ?></div>
+                            <div class="widget-label">Entrenadores</div>
+                            <div class="widget-trend positive">Equipo activo</div>
+                        </div>
+                    </div>
+                    <div class="widget-card">
+                        <div class="widget-icon cliente-icon">👥</div>
+                        <div class="widget-info">
+                            <div class="widget-value"><?php echo number_format((int)$totalClientes); ?></div>
+                            <div class="widget-label">Clientes</div>
+                            <div class="widget-trend positive">↑ clientes activos</div>
+                            
+
                         </div>
                     </div>
                     
@@ -181,7 +205,7 @@ try {
                     <div class="widget-card">
                         <div class="widget-icon ingresos-icon">💰</div>
                         <div class="widget-info">
-                            <div class="widget-value">S/ <?php echo number_format($ingresosMes, 2); ?></div>
+                            <div class="widget-value">S/ <?php echo number_format($totalPagos, 2); ?></div>
                             <div class="widget-label">Ingresos del Mes</div>
                             <div class="widget-trend positive">Meta: S/ 10,000</div>
                         </div>
@@ -364,65 +388,19 @@ try {
     <script>
     // Inicializar gráfico con Chart.js
     let planesChart;
-    
-    function cargarGrafico(periodo = 30) {
-        fetch(`api/planes_stats.php?periodo=${periodo}`)
-            .then(response => response.json())
-            .then(data => {
-                const ctx = document.getElementById('planesChart').getContext('2d');
-                
-                if (planesChart) {
-                    planesChart.destroy();
-                }
-                
-                planesChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: data.planes,
-                        datasets: [{
-                            label: 'Cantidad de membresías',
-                            data: data.cantidades,
-                            backgroundColor: 'rgba(108, 92, 231, 0.8)',
-                            borderColor: 'rgba(108, 92, 231, 1)',
-                            borderWidth: 2,
-                            borderRadius: 8
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: true,
-                        plugins: {
-                            legend: {
-                                position: 'top',
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return `${context.raw} membresías`;
-                                    }
-                                }
-                            }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                ticks: {
-                                    stepSize: 1
-                                }
-                            }
-                        }
-                    }
-                });
-            })
-            .catch(error => {
-                console.error('Error cargando gráfico:', error);
-                document.getElementById('planesChart').parentElement.innerHTML = 
-                    '<div class="error-message">Error cargando gráfico</div>';
-            });
+
+    // Estos endpoints (api/*) no existen en este proyecto actual.
+    // Para evitar errores en consola, no intentamos cargar el gráfico por AJAX.
+function cargarGrafico(periodo = 30) {
+        // No-op: este proyecto no incluye los endpoints api/*
+        // y para evitar errores en el navegador, no se carga el gráfico.
+        return;
     }
-    
-    // Cargar asistencias del día
+
+// Cargar asistencias del día (disabled: no existe /views/api en este proyecto)
     function cargarAsistenciasHoy() {
+        return;
+
         fetch('api/asistencias_hoy.php')
             .then(response => response.json())
             .then(data => {
@@ -461,8 +439,10 @@ try {
         }
     });
     
-    // Cargar actividad reciente
+    // Cargar actividad reciente (disabled: no existe /views/api en este proyecto)
     function cargarActividadReciente() {
+        return;
+
         fetch('api/actividad_reciente.php')
             .then(response => response.json())
             .then(data => {
