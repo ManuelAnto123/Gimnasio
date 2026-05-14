@@ -33,6 +33,7 @@ $listaMembresias = $memCtrl->listarTodo();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../assetes/css/style_home.css">
     <link rel="stylesheet" href="../assetes/css/style_cliente.css"> 
+      <link rel="icon" href="../imagenes/icono.ico">
     <title>Planes y Membresías - GYM</title>
 </head>
 <body>
