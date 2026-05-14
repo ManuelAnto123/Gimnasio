@@ -46,40 +46,30 @@
 </section>
 
     <!-- Sección de Planes (Inspirado en image_85f09c.jpg) -->
+    <?php
+        require_once __DIR__ . '/../controller/PlanController.php';
+        $planCtrl = new PlanController();
+        $planes = $planCtrl->listar();
+    ?>
+
     <section id="planes" class="services">
         <div class="section-tag">Planes disponibles</div>
         <h2>Membresías para tu transformación</h2>
         <p class="subtitle">Cada tarjeta permite iniciar una solicitud de inscripción para el plan seleccionado.</p>
 
         <div class="grid-planes">
-            <!-- Plan Mensual -->
-            <div class="card">
-                <div class="card-icon">⚡</div>
-                <h3>Plan Mensual</h3>
-                <p>Acceso total a máquinas y área de pesas por 30 días calendario.</p>
-                <div class="price">S/ 80.00</div>
-                <button class="btn-card">Inscribirse</button>
-            </div>
-
-            <!-- Plan Trimestral -->
-            <div class="card">
-                <div class="card-icon">🔥</div>
-                <h3>Plan Trimestral</h3>
-                <p>3 meses de entrenamiento con evaluación física inicial incluida.</p>
-                <div class="price">S/ 210.00</div>
-                <button class="btn-card">Inscribirse</button>
-            </div>
-
-            <!-- Plan Anual -->
-            <div class="card">
-                <div class="card-icon">🏆</div>
-                <h3>Plan Anual</h3>
-                <p>El mejor valor. Acceso todo el año, clases grupales y 1 mes de regalo.</p>
-                <div class="price">S/ 750.00</div>
-                <button class="btn-card">Inscribirse</button>
-            </div>
+            <?php foreach ($planes as $p): ?>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3><?php echo htmlspecialchars($p['nombre_plan'] ?? 'Plan'); ?></h3>
+                    <p><?php echo htmlspecialchars($p['descripcion'] ?? ''); ?></p>
+                    <div class="price">S/ <?php echo number_format((float)($p['precio'] ?? 0), 2); ?></div>
+                    <button class="btn-card">Inscribirse</button>
+                </div>
+            <?php endforeach; ?>
         </div>
     </section>
+
 
     <!-- Footer (Inspirado en image_85f07e.jpg) -->
     <footer>

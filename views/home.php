@@ -13,18 +13,18 @@ AuthController::verificarSesion();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sistema de gestión para Dulces Regionales Doña Solina">
-    <meta name="author" content="Manuel Garay - Doña Solina">
+    <meta name="author" content="Manuel Garay -Gymnasio Manuel Garay">
 
     <link rel="stylesheet" href="../assetes/css/style_home.css">
     <link rel="icon" href="../imagenes/icono.ico">
-    <title>Doña Solina - Home</title>
+    <title>Gymnasio Manuel Garay - Home</title>
 </head>
 <body>
     <header>
         <section class="lineaSuperior">
             <div class="lineaSupIzquierda">
-                <img src="../imagenes/logo.png" alt="Logo Doña Solina">
-                <h1>Doña Solina</h1>
+                <img src="../imagenes/logo.png" alt="Logo Gymnasio Manuel Garay">
+                <h1>Gymnasio Manuel Garay</h1>
             </div>
             <div class="lineaSupDerecha">
                 <span>Bienvenido, <strong><?php echo $_SESSION['usuario']; ?></strong></span>

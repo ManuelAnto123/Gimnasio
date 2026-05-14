@@ -1,118 +1,99 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . '/../controller/AuthController.php';
 require_once __DIR__ . '/../controller/ClienteController.php';
 
+// Verificación de sesión
 AuthController::verificarSesion();
 
-function e($valor): string {
-    return htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8');
+// Función auxiliar para escapar HTML (e)
+function e($texto) {
+    return htmlspecialchars($texto ?? '', ENT_QUOTES, 'UTF-8');
 }
 
 $clienteController = new ClienteController();
 $mensaje = '';
 $tipoMensaje = '';
-// Campos del CRUD (Sin edad)
-$idCliente = ''; $nombres = ''; $apellidos = ''; $correo = ''; $dni = ''; $telefono = ''; $direccion = '';
-$modoEditar = false;
 
+// Lógica de procesamiento de datos
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $accion = $_POST['accion'] ?? '';
-
-    if ($accion === 'registrar') {
-        $resultado = $clienteController->registrar($_POST);
+    
+    if ($accion === 'registrar' || $accion === 'actualizar') {
+        $resultado = ($accion === 'registrar') 
+            ? $clienteController->registrar($_POST) 
+            : $clienteController->actualizar($_POST);
+        
         $mensaje = $resultado['mensaje'];
         $tipoMensaje = $resultado['ok'] ? 'exito' : 'error';
-        if (!$resultado['ok']) {
-            $nombre = trim($_POST['txtNombre'] ?? '');
-            $apellido = trim($_POST['txtApellido'] ?? '');
-            $correo = trim($_POST['txtCorreo'] ?? '');
-            $dni = trim($_POST['txtDni'] ?? '');
-            $telefono = trim($_POST['txtTelefono'] ?? '');
-            $direccion = trim($_POST['txtDireccion'] ?? '');
-        }
-    }
-
-    if ($accion === 'actualizar') {
-        $resultado = $clienteController->actualizar($_POST);
-        $mensaje = $resultado['mensaje'];
-        $tipoMensaje = $resultado['ok'] ? 'exito' : 'error';
-        if (!$resultado['ok']) {
-            $modoEditar = true;
-            $idCliente = trim($_POST['idCliente'] ?? '');
-            $nombre = trim($_POST['txtNombre'] ?? '');
-            $apellido = trim($_POST['txtApellido'] ?? '');
-            $correo = trim($_POST['txtCorreo'] ?? '');
-            $dni = trim($_POST['txtDni'] ?? '');
-            $telefono = trim($_POST['txtTelefono'] ?? '');
-            $direccion = trim($_POST['txtDireccion'] ?? '');
-        }
     }
 
     if ($accion === 'eliminar') {
-        $idEliminar = (int)($_POST['idCliente'] ?? 0);
-        $resultado = $clienteController->eliminar($idEliminar);
+        $resultado = $clienteController->eliminar((int)$_POST['idCliente']);
         $mensaje = $resultado['mensaje'];
         $tipoMensaje = $resultado['ok'] ? 'exito' : 'error';
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['editar'])) {
-    $idEditar = (int)$_GET['editar'];
-    $clienteEditar = $clienteController->obtenerPorId($idEditar);
-    if ($clienteEditar) {
+// Cargar datos para edición
+$modoEditar = false;
+$idCliente = '';
+$nombres = ''; $apellidos = ''; $dni = ''; $correo = ''; $telefono = '';
+
+if (isset($_GET['editar'])) {
+    $clienteEdit = $clienteController->obtenerPorId((int)$_GET['editar']);
+    if ($clienteEdit) {
         $modoEditar = true;
-        $idCliente = $clienteEditar['id_cliente'];
-        $nombres = $clienteEditar['nombres'];
-        $apellidos = $clienteEditar['apellidos'];
-        $correo = $clienteEditar['correo'];
-        $dni = $clienteEditar['dni'];
-        $telefono = $clienteEditar['telefono'];
-        $direccion = $clienteEditar['direccion'];
+        $idCliente = $clienteEdit['id_cliente'];
+        $nombres = $clienteEdit['nombres'];
+        $apellidos = $clienteEdit['apellidos'];
+        $dni = $clienteEdit['dni'];
+        $correo = $clienteEdit['correo'];
+        $telefono = $clienteEdit['telefono'];
     }
 }
 
 $clientes = $clienteController->listar();
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sistema de gestión para Dulces Regionales Doña Solina">
-    <meta name="author" content="Manuel Garay - Doña Solina">
-
-    <link rel="stylesheet" href="../assetes/css/style_cliente.css">
+    <link rel="stylesheet" href="../assetes/css/style_home.css">
+    <link rel="stylesheet" href="../assetes/css/style_cliente.css"> <!-- Asegúrate que aquí estén los estilos de image_849057.png -->
     <link rel="icon" href="../imagenes/icono.ico">
-    <title>Doña Solina - Home</title>
+    <title>Gymnasio Manuel Garay - Clientes</title>
 </head>
 <body>
     <header>
         <section class="lineaSuperior">
             <div class="lineaSupIzquierda">
-                <img src="../imagenes/logo.png" alt="Logo Doña Solina">
-                <h1>Doña Solina</h1>
+                <img src="../imagenes/logo.png" alt="Logo Gymnasio Manuel Garay">
+                <h1>Gymnasio Manuel Garay</h1>
             </div>
             <div class="lineaSupDerecha">
-                <span>Bienvenido, <strong><?php echo $_SESSION['usuario']; ?></strong></span>
+                <span>Bienvenido, <strong><?php echo e($_SESSION['usuario']); ?></strong></span>
                 <a href="logout.php">Cerrar Sesión</a>
             </div>
         </section>
         <section class="lineaInferior">
-            <nav>
+           <nav>
                 <ul>
                     <li><a href="home.php">Inicio</a></li>
-                    <li><a href="pedidos.php">Pedidos</a></li>
-                    <li><a href="producto.php">Productos</a></li>
+                    <li><a href="membresias.php">Membresías</a></li>
+                    <li><a href="asistencias.php">Asistencias</a></li>
                     <li><a href="cliente.php">Clientes</a></li>
+                    <li><a href="entrenadores.php">Entrenadores</a></li>
                 </ul>
             </nav>
             <div class="buscar">
                 <div class="cajaBuscar">
                     <button>Buscar</button>
-                    <img src="../imagenes/lupa.png" alt="icono de buscar">
-                    <input type="text" name="txtBuscar" id="txtBuscar" placeholder="Buscar producto o pedido...">
+                    <img src="../imagenes/lupa.png" alt="Buscar">
+                    <input type="text" placeholder="Filtrar clientes...">
                 </div>
             </div>
         </section>
@@ -122,13 +103,15 @@ $clientes = $clienteController->listar();
         <section class="menu_vertical">
             <ul>
                 <li><a href="home.php">Dashboard</a></li>
-                <li><a href="pedidos.php">Gestión de Pedidos</a></li>
-                <li><a href="producto.php">Inventario Dulces</a></li>
-                <li><a href="cliente.php">Registro Clientes</a></li>
-                <li><a href="reportes.php">Reportes de Venta</a></li>
+                <li><a href="cliente.php">Gestión de Clientes</a></li>
+                <li><a href="membresias.php">Planes y Membresías</a></li>
+                <li><a href="asistencias.php">Control de Asistencia</a></li>
+                <li><a href="entrenadores.php">Cuerpo Técnico</a></li>
+                <li><a href="pagos.php">Pagos y Facturación</a></li>
             </ul>
         </section>
 
+        <!-- TU SECCIÓN DE CONTENIDO MANTENIDA SEGÚN LO SOLICITADO -->
         <section class="contenido">
             <div class="panel-clientes">
                 <div class="encabezado-panel">
@@ -224,21 +207,8 @@ $clientes = $clienteController->listar();
     </main>
 
     <footer>
-        <section class="redes_sociales">
-            <div class="redes">
-                <img src="../imagenes/facebook.png" alt="FB"><a href="#">Facebook</a>
-            </div>
-            <div class="redes">
-                <img src="../imagenes/whatsapp.png" alt="WA"><a href="#">Whatsapp</a>
-            </div>
-            <div class="redes">
-                <img src="../imagenes/instagram.png" alt="IG"><a href="#">Instagram</a>
-            </div>
-        </section>
         <section class="contacto">
-            <p>© 2026 Doña Solina - Dulces Regionales</p>
-            <a href="quienes.php">Nuestra Historia</a>
-            <a href="contacto.php">Soporte Técnico</a>
+            <p>© 2026 Gymnasio Manuel Garay - Pucallpa</p>
         </section>
     </footer>
 </body>
