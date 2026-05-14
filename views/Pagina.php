@@ -13,16 +13,18 @@
             <div class="logo">💪 GYM TOTAL</div>
             <ul class="nav-links">
                 <li><a href="#">Beneficios</a></li>
-                <li><a href="#">Horarios</a></li>
-                <li><a href="#">Entrenadores</a></li>
+                <li><a href="horarios.php">Horarios</a></li>
+                <li><a href="entrenadores.php">Entrenadores</a></li>
+
+
                 <li><a href="login.php" class="btn-login">Iniciar sesión</a></li>
             </ul>
         </nav>
         <div class="sub-nav">
             <ul>
                 <li><a href="#planes">Planes</a></li>
-                <li><a href="#">Clases Grupales</a></li>
-                <li><a href="#">Nosotros</a></li>
+                <li><a href="clasesgrupales.php">Clases Grupales</a></li>
+                <li><a href="nosotros.php">Nosotros</a></li>
                 <li><a href="login.php">Sistema</a></li>
             </ul>
         </div>
