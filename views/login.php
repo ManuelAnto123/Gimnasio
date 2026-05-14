@@ -40,14 +40,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="login-form-section">
             <div class="form-content">
-                <h1>HELLO!</h1>
+                <h1>HELLO GYMRAT!</h1>
                 <div class="h1-line"></div>
                 
                 <?php if ($mensaje): ?>
                     <p style="color: red; font-size: 0.8rem; margin-bottom: 10px;"><?php echo $mensaje; ?></p>
                 <?php endif; ?>
 
-                <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elite.</p>
+                <p class="subtitle">Ayuda al resto y veras que te ganas la confianza</p>
 
                 <form action="login.php" method="POST">
                     <div class="input-group">

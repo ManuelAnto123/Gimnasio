@@ -10,10 +10,10 @@ class Usuario {
     }
 
     public function login(string $identificador, string $clave): ?array {
-        // Ajustado a: nombre_usuario, correo y estado
-        $sql = 'SELECT * FROM usuario WHERE (nombre_usuario = :nombre OR correo = :correo) AND estado = "Activo" LIMIT 1';
+        // Ajustado a: nombre_usuario
+        $sql = 'SELECT * FROM usuarios WHERE nombre_usuario = :nombre AND estado = "Activo" LIMIT 1';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([':nombre' => $identificador, ':correo' => $identificador]);
+        $stmt->execute([':nombre' => $identificador]);
         $usuario = $stmt->fetch();
 
         if (!$usuario) {
@@ -21,7 +21,7 @@ class Usuario {
         }
 
         // Ajustado a la columna: contrasena
-        if ($clave === $usuario['contrasena'] || password_verify($clave, $usuario['contrasena'])) {
+        if ($clave === $usuario['contrasena']) {
             return $usuario;
         }
 

@@ -1,0 +1,160 @@
+/* Paleta de colores personalizada para Doña Solina */
+:root {
+    --color-fondo: #fcf8f8;
+    --color-primario: #0d0d10;   /* Morado principal */
+    --color-secundario: #3c26b7; /* Morado oscuro para gradiente */
+    --color-acento: #8c82b9;     /* Morado claro para la línea y detalles */
+    --btnPrimary: #5e548e;       /* Color del botón NEXT */
+    --color-texto-suave: #888888;
+    --color-texto-muted: #aaaaaa;
+    --color-input-bg: #f0f0f0;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    /* Aplicando gradiente con las nuevas variables */
+    background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+}
+
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-container {
+    width: 850px;
+    height: 500px;
+    display: flex;
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Sección de la imagen (logo.png) */
+.login-image-section {
+    flex: 1.2;
+    background-color: #333; 
+    overflow: hidden;
+}
+
+.main-logo {
+    width: 110%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.login-form-section {
+    flex: 1;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left; 
+}
+
+h1 {
+    color: var(--color-secundario);
+    font-size: 2.2rem;
+    margin-bottom: 2px;
+    font-weight: bold;
+}
+
+.h1-line {
+    width: 50px;
+    height: 3px;
+    background-color: var(--color-acento); /* Uso de variable de acento */
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: var(--color-texto-suave);
+    font-size: 0.8rem;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+/* Estilos de Inputs */
+.input-group {
+    background: var(--color-input-bg);
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 12px;
+    opacity: 0.5;
+}
+
+.input-group input {
+    background: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* Opciones y Checkbox */
+.form-options {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.75rem;
+    color: var(--color-texto-muted);
+    margin-bottom: 25px;
+}
+
+.forgot-pass {
+    text-decoration: none;
+    color: var(--color-texto-muted);
+}
+
+/* BOTÓN NEXT */
+.btn-next {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+    color: white;
+    border: none;
+    padding: 10px 35px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    transition: opacity 0.3s;
+}
+
+.btn-next:hover {
+    opacity: 0.9;
+}
+
+.create-account {
+    display: block;
+    font-size: 0.7rem;
+    color: #ccc;
+    text-decoration: none;
+}
+
+/* Crédito inferior */
+.freepik-credit {
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
